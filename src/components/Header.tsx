@@ -1,19 +1,18 @@
 ﻿import { useEffect, useRef, useState } from 'react'
 import { Moon, Sun, Volume2, VolumeX } from 'lucide-react'
 import { useScrollMarker } from '../hooks/useScrollMarker'
-import { navigation } from '../profile'
+import { navigation, profile } from '../profile'
 import { Aurora } from './Aurora'
 import './menu.css'
 
-type Props = { light: boolean; onTheme: () => void }
+type Props = { atTop: boolean; light: boolean; onTheme: () => void }
 
-export function Header({ light, onTheme }: Props) {
+export function Header({ atTop, light, onTheme }: Props) {
   const current = useScrollMarker('[data-nav]', 0.28) || 'home'
   const [open, setOpen] = useState(false)
   const [sound, setSound] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
   const audio = useRef<AudioContext | null>(null)
-
   useEffect(() => () => { void audio.current?.close() }, [])
 
   function chime() {
@@ -32,14 +31,39 @@ export function Header({ light, onTheme }: Props) {
     tone.stop(now + 0.17)
   }
 
+  function openMenu() {
+    dialog.current?.showModal()
+    setOpen(true)
+  }
+
+  const controls = (
+    <>
+      <button className="icon" aria-label={light ? 'Switch to Midnight Slate' : 'Switch to Glacier'}
+        onClick={() => { onTheme(); if (sound) chime() }}>
+        {light ? <Sun /> : <Moon />}
+      </button>
+      <button className="icon" aria-label="Sound effects" aria-pressed={sound}
+        onClick={() => { if (!sound) chime(); setSound(!sound) }}>
+        {sound ? <Volume2 /> : <VolumeX />}
+      </button>
+    </>
+  )
+
   return (
-    <header className="menu-shell">
+    <header className="menu-shell" data-at-top={atTop}>
       <div className="progress" aria-hidden="true" />
+      <div className="intro-nav" inert={!atTop}>
+        <nav aria-label="Quick links">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#work">Work</a>
+          <a href="#contact">Contact</a>
+          <button aria-label="Open full menu" aria-haspopup="dialog" aria-controls="navigation" aria-expanded={open} onClick={openMenu}>More</button>
+        </nav>
+        <div className="utilities">{!open && controls}</div>
+      </div>
       <button className="toggle-menu" aria-label="Open navigation" aria-haspopup="dialog"
-        aria-controls="navigation" aria-expanded={open} onClick={() => {
-          dialog.current?.showModal()
-          setOpen(true)
-        }}>
+        aria-controls="navigation" aria-expanded={open} onClick={openMenu}>
         <span /><span /><span />
       </button>
       <dialog ref={dialog} id="navigation" className="menu-panel" aria-label="Navigation"
@@ -58,14 +82,8 @@ export function Header({ light, onTheme }: Props) {
           ))}
         </nav>
         <div className="utilities flex items-center gap-1">
-          <button className="icon" aria-label={light ? 'Switch to Midnight Slate' : 'Switch to Glacier'}
-            onClick={() => { onTheme(); if (sound) chime() }}>
-            {light ? <Moon /> : <Sun />}
-          </button>
-          <button className="icon" aria-label="Sound effects" aria-pressed={sound}
-            onClick={() => { if (!sound) chime(); setSound(!sound) }}>
-            {sound ? <Volume2 /> : <VolumeX />}
-          </button>
+          {open && controls}
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" className="menu-github">GitHub ↗</a>
         </div>
       </dialog>
     </header>

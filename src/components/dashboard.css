@@ -1,0 +1,259 @@
+#leetcode,
+#codeforces {
+  padding-block: 96px;
+  background:
+    radial-gradient(ellipse 56% 48% at 2% 35%, #df90221a, transparent),
+    radial-gradient(ellipse at 88% 70%, #e0801414, transparent);
+}
+.skills .dashboard {
+  max-width: 1160px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.dashboard header,
+.dashboard dl,
+.solve-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.skills .dashboard h3 {
+  font-size: clamp(48px, 6vw, 96px);
+  letter-spacing: -0.06em;
+}
+.dashboard h4 {
+  font-size: 24px;
+  color: var(--text);
+  font-weight: 550;
+  margin-bottom: 16px;
+  letter-spacing: -0.03em;
+}
+.solve-row,
+.analytics,
+.submission-calendar {
+  border-top: 1px solid var(--line);
+  margin-top: 40px;
+  padding-top: 40px;
+}
+.solve-row strong {
+  font: 500 clamp(96px, 11vw, 160px)/1 var(--display);
+  letter-spacing: -0.075em;
+  color: var(--text);
+}
+.solve-row p {
+  color: var(--chart);
+  font-size: 18px;
+}
+.solve-row > div + div {
+  width: 55%;
+}
+.split-bar {
+  height: 12px;
+  display: flex;
+  gap: 4px;
+  margin-bottom: 24px;
+}
+.split-bar span {
+  background: currentColor;
+}
+.solve-row :is(dl > div, .split-bar span):nth-child(1) {
+  color: var(--first);
+}
+.solve-row :is(dl > div, .split-bar span):nth-child(2) {
+  color: var(--amber);
+}
+.solve-row :is(dl > div, .split-bar span):nth-child(3) {
+  color: var(--third);
+}
+.dashboard dd {
+  font-size: clamp(22px, 2.4vw, 36px);
+  color: var(--text);
+  letter-spacing: -0.04em;
+}
+.rank-line {
+  margin-top: 32px;
+}
+.analytics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+}
+.topic {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-block: 16px;
+}
+.topic span {
+  flex: 1;
+  height: 4px;
+  background: var(--line);
+}
+.topic i {
+  display: block;
+  background: var(--chart);
+  height: 100%;
+}
+.analytics svg {
+  margin-top: 16px;
+  width: 100%;
+}
+.analytics summary {
+  padding-block: 12px;
+  cursor: pointer;
+  color: var(--chart);
+}
+.analytics polyline {
+  stroke-dasharray: 1;
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.topic i,
+.split-bar {
+  transform-origin: left;
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.date-picker {
+  margin-block: 24px;
+  position: relative;
+  background: #080e19;
+}
+.date-picker canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 53/8;
+}
+.date-picker span {
+  pointer-events: none;
+  position: absolute;
+  translate: -50% -50%;
+  width: 1.86%;
+  aspect-ratio: 1;
+  border: 1px solid #ffbe80;
+}
+.submission-calendar input {
+  margin-top: 8px;
+  display: block;
+  width: 100%;
+  height: 44px;
+  accent-color: var(--chart);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dashboard .reveal:not(.entered) :is(.topic i, .split-bar) {
+    transform: scaleX(0);
+  }
+  .dashboard .reveal:not(.entered) polyline {
+    stroke-dashoffset: 1;
+  }
+}
+@media (max-width: 800px) {
+  .analytics {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .solve-row > div + div {
+    width: 100%;
+    margin-top: 24px;
+  }
+  .dashboard dl {
+    gap: 8px;
+  }
+  .dashboard header {
+    align-items: end;
+  }
+}
+#leetcode {
+  --chart: #ffc26a;
+  --first: #64dfaa;
+  --third: #ff8784;
+}
+#codeforces {
+  --chart: #84c2ff;
+  --first: #83bcff;
+  --third: #ff8784;
+  --amber: #ffda74;
+  background:
+    radial-gradient(ellipse at 76% 40%, #3076d32e, transparent 60%),
+    radial-gradient(ellipse at 20% 64%, #1442762e, transparent 68%);
+}
+[data-theme='glacier'] #leetcode {
+  --chart: #894502;
+  --first: #006244;
+  --third: #b12629;
+}
+[data-theme='glacier'] #codeforces {
+  --chart: #164f95;
+  --first: #15488a;
+  --third: #a22427;
+  --amber: #795202;
+}
+.dashboard .eyebrow,
+.dashboard .solve-row strong,
+.dashboard .analytics summary {
+  color: var(--chart);
+}
+.solve-row :is(dl > div, .split-bar span):nth-child(4) {
+  color: var(--muted);
+}
+.dashboard .difficulty-title {
+  color: var(--muted);
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+#codeforces .analytics dd {
+  font-size: clamp(18px, 2vw, 30px);
+  text-transform: capitalize;
+}
+#codeforces .topic {
+  text-transform: capitalize;
+}
+#codeforces .rank-line strong {
+  color: var(--text);
+}
+.topic:hover {
+  color: var(--text);
+}
+.analytics circle:hover {
+  fill: var(--text);
+}
+.dashboard .text-link {
+  min-height: 44px;
+  border-color: var(--chart);
+}
+@media (max-width: 520px) {
+  .skills .dashboard h3 {
+    font-size: 40px;
+  }
+  .dashboard header {
+    align-items: end;
+  }
+  .dashboard dd {
+    font-size: 20px;
+  }
+}
+#leetcode .dashboard .eyebrow,
+#codeforces .dashboard .eyebrow {
+  color: var(--chart);
+}
+.submission-calendar output {
+  display: block;
+  min-height: 24px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .topic:nth-child(3) i {
+    transition-delay: 0.06s;
+  }
+  .topic:nth-child(4) i {
+    transition-delay: 0.12s;
+  }
+  .topic:nth-child(5) i {
+    transition-delay: 0.18s;
+  }
+  .topic:nth-child(6) i {
+    transition-delay: 0.24s;
+  }
+  .topic:nth-child(7) i {
+    transition-delay: 0.3s;
+  }
+}

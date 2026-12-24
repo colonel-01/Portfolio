@@ -45,11 +45,12 @@ export function usePointer(reduced: boolean) {
         root.classList.add('custom-pointer')
       }
       cursor.classList.toggle('over', event.target instanceof Element &&
-        !!event.target.closest('a,button,[data-sketch],summary'))
+        !!event.target.closest('a,button,summary'))
       moveCursor(x, y)
       if (root.classList.contains('economy')) return
       const section = event.target instanceof Element && event.target.closest('section')
-      if (section && current !== section) {
+      if (!section || section.classList.contains('hero')) return fade()
+      if (current !== section) {
         current = section
         const colors = getComputedStyle(section)
         pool.style.setProperty('--hot', colors.getPropertyValue('--bloom'))

@@ -1,0 +1,140 @@
+.activity-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  display: grid;
+  place-items: center;
+  background: #080e19;
+  color: #eaf2fa;
+  font-variant-numeric: tabular-nums;
+}
+.calendar { width: min(82vw, 390svh); position:relative }
+.calendar canvas { display:block; width:100%; aspect-ratio:53 / 8; height:auto }
+.intro-status {
+  display:flex; justify-content:space-between; position:absolute; inset:calc(100% + 16px) 0 auto;
+  color:#b7c9dc; font-size:12px; font-weight:500; text-transform:uppercase; letter-spacing:.14em;
+}
+.intro-status span:last-child { color:#a0eee6 }
+@media(max-width:600px) { .calendar { width:92vw } }
+.hero {
+  --edge: clamp(20px,4.6vw,100px);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  height: 100svh;
+  z-index: 1;
+  background: linear-gradient(#132238 52%,var(--sky));
+  color: #eaf2fa;
+}
+.film, .film video, .cinema-mask { position: absolute; inset: 0; width: 100%; height: 100% }
+.film {
+  background: linear-gradient(128deg,#172b42,#263d54 58%,#080e19);
+}
+.film video { object-fit: cover; object-position: center; filter: saturate(.88) }
+.cinema-mask { pointer-events: none; font-family: var(--display); font-optical-sizing: auto }
+.identity-box {
+  position: absolute;
+  inset-inline: var(--edge);
+  bottom: clamp(32px,5.5svh,84px);
+  height: min(32vw,52svh);
+}
+.identity-box h1 {
+  font: 900 min(18vw,28svh)/.88 var(--display);
+  letter-spacing: -.06em;
+  text-transform: uppercase;
+  color: #eaf2fa;
+}
+@supports (mask-image: linear-gradient(black, white)) {
+  .identity-box h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+}
+@supports not (mask-image: linear-gradient(black, white)) {
+  .cinema-mask { display: none }
+  .film video { opacity: .25 }
+}
+.profession {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: absolute;
+  bottom: calc(100% + clamp(14px,2.7svh,44px));
+  left: .25vw;
+  font-size: clamp(11px,1vw,18px);
+  font-weight: 600;
+  letter-spacing: .24em;
+  color: #eafaff;
+  text-transform: uppercase;
+}
+.profession::before { content: ""; width: 40px; height: 1px; background: #a0eee6 }
+.identity-note {
+  position: absolute;
+  top: 54%;
+  right: 0;
+  width: 25%;
+  font-size: clamp(14px,1.27vw,24px);
+  line-height: 1.35;
+  letter-spacing: -.015em;
+}
+.identity-note p { max-width: 20em; text-wrap: balance }
+.identity-note > div { display: flex; align-items: center; gap: clamp(12px,1.6vw,32px) }
+.identity-note a {
+  display: inline-flex;
+  gap: 4px;
+  min-height: 44px;
+  align-items: center;
+  font-size: max(13px,.82em);
+  color: #c4dfed;
+}
+.identity-note svg { width: 1em; height: 1em }
+.hero-controls {
+  position: absolute;
+  bottom: clamp(22px,5svh,72px);
+  right: calc(var(--edge) - 10px);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.hero-controls > * { display: grid; place-items: center; width: 44px; height: 44px }
+.hero-controls svg { stroke-width: 1.4; width: 19px }
+.hero-controls .scroll svg { width: 24px; height: 42px; stroke-width: 1.2 }
+.hero :is(a,button):hover { color: #a0eee6 }
+.hero :is(a,button):focus-visible { outline-color: #a0eee6 }
+@media (max-width:1000px), (max-height:640px) {
+  .identity-note { top: 53%; font-size: 13px }
+  .identity-note p { display: none }
+  .identity-box { height: min(35vw,50svh) }
+}
+@media (max-width:760px) and (orientation:portrait) {
+  .identity-box { bottom: max(24svh,156px); height: min(49vw,38svh) }
+  .identity-note { top: calc(100% + 20px); left: 0; width: 75%; font-size: 15px }
+  .identity-note p { display: block; max-width: 16em }
+  .identity-note > div { gap: 20px }
+  .hero-controls { bottom: 7svh; flex-direction: column; gap: 0 }
+  .profession { gap: 12px; font-size: 10px; letter-spacing: .18em }
+  .profession::before { width: 24px }
+}
+@media (max-height:480px) and (orientation:landscape) {
+  .identity-box { bottom: 16px; height: min(30vw,45svh) }
+  .profession { bottom: calc(100% + 8px) }
+  .hero-controls { bottom: 8px }
+  .hero-controls .scroll svg { height: 28px }
+  .identity-note { top: 48%; width: 26% }
+  .identity-note a { font-size: 12px }
+}
+
+[data-phase=intro] :is(.hero,.menu-shell) { visibility: hidden }
+[data-phase=reveal] .activity-intro { pointer-events: none; animation: dissolve .56s ease-out forwards }
+[data-phase=reveal] .calendar { animation: dissolve .26s ease-out forwards }
+[data-phase=reveal] :is(.profession,.identity-note,.hero-controls,.intro-nav) {
+  animation: title-in .52s cubic-bezier(.22,1,.36,1) both;
+}
+[data-phase=reveal] .profession { animation-delay: .64s }
+[data-phase=reveal] .intro-nav { animation-delay: .72s }
+[data-phase=reveal] .identity-note { animation-delay: .79s }
+[data-phase=reveal] .hero-controls { animation-delay: .86s }
+@keyframes dissolve { to { opacity: 0; visibility: hidden } }
+@keyframes title-in { from { opacity: 0; translate: 0 12px } to { opacity: 1; translate: 0 0 } }
+@media (forced-colors: active) {
+  .cinema-mask,.film video { display: none }
+  .identity-box h1 { position: static; clip-path: none; width: auto; height: auto }
+}
+@media print { .activity-intro { display:none } }

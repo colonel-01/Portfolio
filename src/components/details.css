@@ -7,7 +7,7 @@
   font-size: clamp(16px, 1.2vw, 21px);
   line-height: 1.62;
   color: var(--muted);
-  transition: background-color .35s, color .35s;
+  transition: background-color .3s cubic-bezier(.22,1,.36,1), color .3s cubic-bezier(.22,1,.36,1);
 }
 .chapter-inner { max-width: 1480px; margin-inline: auto }
 .chapter :is(h2,h3) { color: var(--text); text-wrap: balance }
@@ -23,9 +23,9 @@
   inset: 0;
   z-index: -2;
   pointer-events: none;
-  background:
+  background: var(--lighting,
     radial-gradient(ellipse 54% 62% at var(--source),color-mix(in srgb,var(--bloom) 40%,transparent),transparent),
-    radial-gradient(ellipse 48% 51% at var(--reflection),color-mix(in srgb,var(--veil) 24%,transparent),transparent);
+    radial-gradient(ellipse 48% 51% at var(--reflection),color-mix(in srgb,var(--veil) 24%,transparent),transparent));
   mask-image: linear-gradient(transparent,#000 26% 74%,transparent);
   opacity: var(--illumination);
 }
@@ -49,13 +49,27 @@
   --source: 5% 46%; --reflection: 100% 75%;
   --ice: var(--teal);
 }
+/* The same scroll-linked layer carries the light in both modes. In Midnight
+   each pool is shaped around the artwork rather than tinting the whole page. */
+[data-theme=midnight] .about {
+  --lighting:
+    radial-gradient(ellipse 26% 44% at 29% 48%,#76eaff61,transparent),
+    radial-gradient(ellipse 48% 62% at 2% 42%,#029990a6,#00596754 60%,transparent),
+    radial-gradient(ellipse 32% 58% at 105% 72%,#3276ca57,transparent);
+}
 [data-theme=midnight] .about .eyebrow { color: #b7f6ff }
+[data-theme=midnight] .exposure {
+  box-shadow: 0 24px 64px #00091894, 0 0 32px #6beaff26;
+  outline: 1px solid #bcfaff69;
+  outline-offset: -1px;
+}
 .skills {
   --incoming: color-mix(in srgb,var(--fjord),var(--cobalt));
   --scene: var(--cobalt);
   --outgoing: color-mix(in srgb,var(--cobalt),var(--plum));
   --source: 88% 40%; --reflection: 2% 88%;
 }
+
 .story { display: grid; grid-template-columns: 38% 1fr; align-items: center; gap: 10% }
 .story h2 { font: 440 clamp(42px,5.2vw,92px)/1 var(--editorial); max-width: 12em; letter-spacing: -.05em }
 .story em { display: block; color: var(--ice) }
@@ -77,42 +91,10 @@
 }
 .story figcaption { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding-block: 14px; font-size: .84em; color: var(--text) }
 .story figcaption span { color: var(--muted) }
-.skills { padding-top: clamp(60px,8svh,100px) }
-.skills .chapter-inner > .reveal { text-align: center }
-.skills .eyebrow { margin-bottom: 10px }
-.toolkit { display: grid; grid-template-columns: 34% 1fr; gap: 7%; margin-top: clamp(28px,3vw,60px) }
-[data-category] { --tint: var(--ice) }
-[data-category="1"],[data-category="4"] { --tint: var(--accent) }
-[data-category="2"] { --tint: var(--violet) }
-[data-category="5"] { --tint: var(--amber) }
-.categories button { width: 100%; display: flex; align-items: center; gap: 1em; padding: 1.05em 0; border-bottom: 1px solid var(--line); text-align: left }
-.categories svg { color: var(--tint); width: 1.3em; stroke-width: 1.5 }
-.categories svg:last-child { margin-left: auto; opacity: 0 }
-.categories button:is(:hover,[aria-pressed=true]) { color: var(--tint) }
-.categories [aria-pressed=true] svg:last-child { opacity: 1 }
-#technologies {
-  position: relative; isolation: isolate; overflow: hidden; padding: clamp(26px,4vw,80px);
-  display: grid; align-items: end; border-left: 2px solid var(--tint);
-  background:
-    linear-gradient(121deg,#fff1,transparent 29% 59%,#fff1 66%,transparent 72%),
-    linear-gradient(145deg,color-mix(in srgb,var(--surface) 72%,transparent),color-mix(in srgb,var(--cobalt),var(--tint) 20%));
-  box-shadow: inset 0 1px #d5dfff52,inset 0 -1px #958aff45,0 20px 60px #03082226;
-  border-radius: 0 36px 0 0;
-}
-#technologies > svg { position: absolute; width: 54%; height: auto; top: -16%; right: -6%; color: var(--tint); opacity: .12; stroke-width: .7; z-index: -1 }
-#technologies > div { animation: arrive .36s ease-out }
-#technologies h3 { font-size: clamp(28px,3vw,60px); margin-bottom: .9em }
-#technologies ul { display: flex; flex-wrap: wrap; gap: 8px }
-#technologies li { background: var(--base); color: var(--text); padding: .4em .85em; border-radius: 5px; font-size: .94em }
 @media (max-width:800px) {
-  .story,.toolkit { grid-template-columns: 1fr; gap: 30px }
+  .story { grid-template-columns: 1fr; gap: 30px }
   .exposure { aspect-ratio: 1.65 }
   .exposure img { width: 99%; left: 6%; bottom: -71% }
-  .categories { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; font-size: 14px }
-  .categories button { gap: .5em }
-  .categories button[aria-pressed=true] { border-color: var(--tint) }
-  .categories svg:last-child { display: none }
-  #technologies { min-height: 275px }
 }
 .journey {
   --incoming: color-mix(in srgb,var(--plum),var(--lagoon));
@@ -121,6 +103,17 @@
   --bloom: #008c89; --veil: #32dccb;
   --source: 7% 42%; --reflection: 100% 74%;
   --violet: var(--teal);
+}
+[data-theme=midnight] .journey {
+  --bloom: #00b68b;
+  --veil: #39d5ef;
+  --lighting:
+    radial-gradient(ellipse 8% 54% at 45% 51%,#19d5ac30,transparent),
+    radial-gradient(ellipse 44% 48% at 24% 60%,#009f7866,#06757840 53%,transparent),
+    radial-gradient(ellipse 36% 62% at 100% 40%,#006d9369,transparent);
+}
+[data-theme=midnight] .timeline-fill {
+  background: linear-gradient(#ffe2ab,var(--amber) 36%,#fff1c7 67%,#db8d47);
 }
 .journey .eyebrow,.journey .milestone-meta span { color: var(--amber) }
 .milestones { position: relative }
@@ -134,9 +127,22 @@
   --scene: var(--plum);
   --outgoing: color-mix(in srgb,var(--plum),var(--lagoon));
   --source: 1% 26%; --reflection: 97% 75%;
-  --bloom: #df396f; --veil: #ff896d;
+  --bloom:#b58158; --veil:#5896c1;
   --violet: var(--coral); --ice: var(--amber);
   --surface: color-mix(in srgb,var(--plum),var(--coral) 12%);
+}
+[data-theme=midnight] .work {
+  --bloom:#b78154;
+  --veil: #ffad68;
+  --lighting:
+    radial-gradient(ellipse 36% 22% at 28% 34%, #186f8866,transparent),
+    radial-gradient(ellipse 49% 37% at 0% 29%,#145b8368,transparent),
+    radial-gradient(ellipse 38% 24% at 83% 72%,#ef793a75,#a3374347 60%,transparent);
+}
+[data-theme=midnight] .project-art {
+  outline: 1px solid #ffe1d138;
+  outline-offset: -1px;
+  box-shadow: inset 0 1px #fff2, inset 0 -24px 48px #0b031a54;
 }
 .work h2 { font-size: clamp(52px,7vw,124px); font-weight: 500 }
 .work em { font: italic 400 1.08em/1 var(--editorial); color: var(--violet) }
@@ -145,23 +151,45 @@
 .outcomes dt { font-size: .83em }
 .outcomes dd { color: var(--ice); font-size: 1.12em; font-weight: 600; line-height: 1.2; margin-bottom: .25em }
 .talent dd { color: var(--violet); font-size: 1.85em }
-.work .projects { gap: clamp(50px,7vw,134px) }
-.work .project { border: none; border-radius: 0; background: none }
-.work .project-art { border-radius: 4px }
+
+.work .project {
+ border:1px solid var(--line);border-radius:8px;
+ background:linear-gradient(127deg,color-mix(in srgb,var(--accent) 8%,var(--plum)),var(--plum) 55%);
+ box-shadow:0 24px 62px #01040d26;clip-path:inset(0% 0% 0% 0%);
+ transition:border-color .35s;position:relative;
+}
+.work .traffic {background:linear-gradient(235deg,color-mix(in srgb,var(--amber) 9%,var(--plum)),var(--plum) 65%)}
+.work .project-copy {position:relative;min-width:0}
+.work .project h3 {overflow:clip;font-size:clamp(29px,3vw,54px);line-height:1.12}
+.project h3 span {display:block;padding-bottom:.07em}
+.project-visual {overflow:clip; display:grid; transform-origin:center top}
+.project-visual .project-art {border-radius:0}
+.project:focus-within {clip-path:none!important}
+.project:focus-within :is(.text-link,.tech-list,.outcomes,p,h3 span,.project-visual){opacity:1!important;transform:none!important}
+.project-sheet:focus-within{z-index:2}
+@media(min-width:901px) and (min-height:600px) and (prefers-reduced-motion:no-preference){
+ .project-sheet:not(:last-child){padding-bottom:24svh;margin-bottom:-20svh}
+ .project-sheet:not(:last-child) .project {position:sticky;top:min(56px,calc(100svh - var(--card-height) - 32px))}
+}
+.work .project .tech-list {margin-block:24px}
+.work .project .text-link {min-height:44px}
+.contact-links {flex-wrap:wrap}
+
+
 .talent .project-art svg { transform: rotate(-8deg) scale(1.06) }
 @media (min-width:801px) {
-  .work .project { grid-template-columns: 49% 45%; gap: 6% }
-  .work .traffic { grid-template-columns: 45% 49% }
-  .traffic .project-art { order: 1 }
-  .work .project-copy { padding: 1.5vw 0 }
+  .work .project { grid-template-columns: 46% 54%; gap: 0 }
+  .work .traffic { grid-template-columns: 54% 46% }
+  .traffic .project-visual { order: 1 }
+  .work .project-copy { padding: clamp(24px,3.5vw,64px) }
 }
 @media (max-width:800px) {
-  .work .project-copy { padding: 28px 0 0 }
+  .work .project-copy { padding: 24px }
   .years { margin-top: 1em }
 }
 .about .lead { font: 550 clamp(24px,2.2vw,42px)/1.28 var(--display); letter-spacing: -.035em; color: var(--text); max-width: 27em }
 .about p + p { margin-top: 1.1em; max-width: 62ch }
-.projects, .tiles { margin-top: clamp(38px, 4.4vw, 84px); display: grid; gap: 24px }
+.projects { margin-top: clamp(38px, 4.4vw, 84px); display:grid; grid-template-columns:minmax(0,1fr); gap: 32px }
 .project {
   display: grid;
   grid-template-columns: 46% 1fr;
@@ -237,30 +265,45 @@
   --scene: var(--amethyst);
   --outgoing: color-mix(in srgb,var(--amethyst),var(--ocean));
   --source: 18% 55%; --reflection: 93% 53%;
-  --bloom: #8855ff; --veil: #bd65ff;
+  --bloom: #ecaf72; --veil: #5489ca;
 }
-[data-theme=midnight] .achievements { --amber: #ffda99 }
-@media (forced-colors:none) {
-  .achievements .stat strong {
-    width: fit-content;
-    padding-right: .09em;
-    background-image: linear-gradient(120deg,var(--amber),var(--text) 54%,var(--amber));
-  }
+[data-theme=midnight] .achievements {
+  --amber:#ffd196;
+  --lighting:radial-gradient(ellipse 42% 24% at 15% 30%,#e58d3536,transparent),
+    radial-gradient(ellipse 44% 32% at 95% 72%,#225b9157,transparent),
+    radial-gradient(ellipse 32% 28% at 28% 86%,#fea12826,transparent);
 }
-.achievements .eyebrow,.achievements em { color: var(--amber) }
-.achievements em { font: italic 440 1.1em/1 var(--editorial) }
-.tiles { grid-template-columns: 1.25fr 1fr 1fr; gap: 0; border-block: 1px solid var(--line) }
-.stat { height: 100%; padding: clamp(26px,2.6vw,50px); background: color-mix(in srgb,var(--amethyst) 52%,transparent); font-size: .94em; border-top: 1px solid var(--line) }
-.tiles > :nth-child(3n+1) .stat { background: linear-gradient(130deg,#ffcf8024,transparent),color-mix(in srgb,var(--amethyst) 78%,transparent) }
-.stat strong { display: block; font: 470 clamp(48px,5.3vw,92px)/1.1 var(--display); letter-spacing: -.065em; color: var(--amber); margin-bottom: .28em }
-.tiles > :nth-child(n+4) strong { font-family: var(--editorial); font-style: italic }
-.stat h3 { font-size: 1.2em; margin-bottom: .4em }
+.achievements .eyebrow,.achievements em { color:var(--amber) }
+.achievements em { font:italic 440 1.1em/1 var(--editorial) }
+.honours { margin-block:64px 32px; border-bottom:1px solid var(--line) }
+.honours article { display:flex; gap:8%; padding-block:40px; align-items:center; border-top:1px solid var(--line) }
+.honours strong { flex:0 0 38%; font:450 clamp(60px,8.5vw,146px)/1 var(--editorial); letter-spacing:-.07em; color:var(--amber) }
+.honours h3 { font:500 clamp(24px,3.2vw,48px)/1.15 var(--display); letter-spacing:-.04em; margin-bottom:8px }
+.honours>:nth-child(even) article { flex-direction:row-reverse; text-align:right }
+.honours>:nth-child(even) strong { text-align:left; color:var(--accent) }
+.honours>:first-child strong { font:500 clamp(84px,12vw,196px)/1 var(--display); letter-spacing:-.08em }
+@media(max-width:680px) {
+  .honours { margin-top:40px }
+  .honours article,.honours>:nth-child(even) article { flex-direction:column; align-items:start; text-align:left; gap:16px; padding-block:32px }
+}
 .contact {
   position: relative; isolation: isolate; overflow: clip; padding-bottom: 0; min-height: 95svh; display: grid;
   --incoming: color-mix(in srgb,var(--amethyst),var(--ocean));
   --scene: var(--ocean); --outgoing: var(--base);
   --source: 73% 34%; --reflection: 98% 76%;
   --bloom: #009aff; --veil: #ff823b;
+}
+[data-theme=midnight] .contact {
+  --outgoing: var(--ocean);
+  --bloom: #008cff;
+  --veil: #ff9f51;
+  --lighting:
+    radial-gradient(ellipse 22% 29% at var(--reflection),#ff9949a3,#d856242e 62%,transparent),
+    radial-gradient(ellipse 27% 38% at var(--source),#04d9efa6,#006ee882 53%,transparent),
+    radial-gradient(ellipse 57% 54% at var(--source),#173ee09e,#052b6059 66%,transparent);
+}
+[data-theme=midnight] .contact::before {
+  mask-image: linear-gradient(transparent,#000 16% 68%,transparent 98%);
 }
 .tide { position: absolute; width: min(59vw,88svh); right: -7%; top: 43%; translate: 0 -50%; z-index: -1; pointer-events: none }
 [data-theme=glacier] .contact { --ice: #005351 }
@@ -283,9 +326,6 @@ footer { justify-content: space-between; border-top: 1px solid var(--line); padd
 }
 @media (max-width: 1040px) {
   .chapter { padding-top: 96px }
-  .tiles { grid-template-columns: repeat(2,minmax(0,1fr)) }
-  .tiles > :nth-child(3n+1) .stat { background: color-mix(in srgb,var(--amethyst) 56%,transparent) }
-  .tiles > :is(:first-child,:last-child) .stat { background: color-mix(in srgb,var(--amethyst),var(--amber) 11%) }
   .project { grid-template-columns: 41% 1fr }
   .split { grid-template-columns: 34% 1fr; gap: 6% }
 }
@@ -294,8 +334,34 @@ footer { justify-content: space-between; border-top: 1px solid var(--line); padd
     padding-top: clamp(240px,70vw,460px); text-align: center;
     --source: 73% 11%; --reflection: 2% 22%;
   }
+  [data-theme=midnight] .contact {
+    --source: 64% 12%;
+    --reflection: 17% 21%;
+  }
+  [data-theme=midnight] .contact::before {
+    mask-image: linear-gradient(transparent,#000 12% 22%,transparent 48%);
+  }
+  [data-theme=midnight] .journey {
+    --lighting:
+      radial-gradient(ellipse 30% 50% at 0% 55%,#009d7870,transparent),
+      radial-gradient(ellipse 47% 38% at 100% 39%,#00759a66,transparent);
+  }
   .contact .chapter-inner { align-items: center }
   .tide { width: min(86vw,540px); top: 0; right: 50%; translate: 50% -24% }
+  [data-theme=midnight] .tide { mask-image: linear-gradient(transparent 24%,black 40%) }
+  /* In the stacked layout the portrait and project previews sit above their
+     copy. Move the highlights up with them, keeping the reading column quiet. */
+  [data-theme=midnight] .about {
+    --lighting:
+      radial-gradient(ellipse 64% 20% at 39% 19%,#70ecff55,transparent),
+      radial-gradient(ellipse 72% 37% at 0% 17%,#009b92a6,transparent),
+      radial-gradient(ellipse 46% 45% at 106% 75%,#3276ca4d,transparent);
+  }
+  [data-theme=midnight] .work {
+    --lighting:
+      radial-gradient(ellipse 76% 19% at 12% 21%,#be316f7a,transparent),
+      radial-gradient(ellipse 72% 17% at 90% 62%,#ef793a80,#a3374347 60%,transparent);
+  }
   .contact footer { margin-top: 5em }
   .split, .project { grid-template-columns: 1fr; gap: 0 }
   .split { gap: 40px }
@@ -307,22 +373,17 @@ footer { justify-content: space-between; border-top: 1px solid var(--line); padd
   .contact-links, footer { gap: 1em; font-size: 14px }
 }
 @media (max-width: 560px) {
-  .tiles { background: none; border: none; gap: 0 }
-  .tiles > :first-child,.tiles > :last-child { grid-column: 1/-1 }
   .eyebrow { margin-bottom: 14px }
   .chapter:not(.contact) { padding-bottom: 74px }
   .project-copy { padding: 22px }
   .milestone-meta { font-size: 13px }
   .timeline li { padding-left: 22px }
-  .stat { padding: 22px 10px; font-size: 13px; border-top: 1px solid var(--line) }
-  .stat strong { font-size: 10vw; margin-bottom: .25em }
-  .tiles > :is(:first-child,:last-child) .stat { padding-inline: 20px }
-  .tiles > :is(:first-child,:last-child) strong { font-size: 14vw }
   footer { margin-top: 5em; font-size: 12px }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .52s ease-out, transform .52s ease-out }
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1) }
   .reveal:is(.entered,:focus-within) { opacity: 1; transform: none }
   .reveal:focus-within { transition: none }
 }
+@media(max-width:480px){.work .project-copy{padding:20px}.outcomes{gap:12px;flex-wrap:wrap}.project-copy p{overflow-wrap:anywhere}.contact-links {justify-content:center}}

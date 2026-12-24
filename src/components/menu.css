@@ -1,4 +1,48 @@
 .menu-shell .progress { position: fixed; z-index: 9; pointer-events: none }
+/* The opening row collapses when the hero fades through the hands. */
+.intro-nav {
+  position: fixed;
+  z-index: 6;
+  --text: #eaf2fa;
+  --muted: #c1d8eb;
+  --accent: #a0eee6;
+  --surface: #263d54;
+  color: var(--text);
+  transition: opacity .28s, transform .48s cubic-bezier(.22,1,.36,1), visibility .28s;
+  top: clamp(24px,4.4svh,56px);
+  right: calc(4.6% - 12px);
+  display: flex;
+  align-items: center;
+  font-size: clamp(15px,1.32vw,22px);
+}
+.intro-nav nav, .intro-nav .utilities { display: flex; align-items: center }
+.intro-nav nav { gap: clamp(20px,2.35vw,48px) }
+.intro-nav nav :is(a,button) { display: grid; align-items: center; min-height: 44px }
+.intro-nav .utilities::before {
+  content: "";
+  width: 1px;
+  height: 1.35em;
+  background: currentColor;
+  opacity: .46;
+  margin: 0 1em 0 1.8em;
+}
+.intro-nav svg { width: 1.35em; height: 1.35em; stroke-width: 1.3 }
+.intro-nav .icon[aria-pressed=false] { color: var(--muted) }
+.intro-nav :is(a,button):hover { color: var(--accent) }
+.menu-panel .menu-github { margin-left: auto }
+.menu-shell[data-at-top=false] .intro-nav {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-16px);
+}
+.menu-shell > .toggle-menu {
+  transition: opacity .28s, transform .42s cubic-bezier(.22,1,.36,1), visibility .28s;
+}
+@media (min-width: 801px) {
+  .menu-shell[data-at-top=true] > .toggle-menu {
+    opacity: 0; visibility: hidden; transform: scale(.8) translateY(-8px);
+  }
+}
 .toggle-menu {
   position: fixed;
   top: max(20px,env(safe-area-inset-top));
@@ -47,6 +91,7 @@ html:has(.menu-panel[open]) { overflow: hidden }
 .custom-pointer main .menu-panel, .custom-pointer main .menu-panel *:not(input,textarea) { cursor: auto }
 .custom-pointer main .menu-panel :is(a,button):not(input,textarea), .custom-pointer main .menu-panel :is(a,button) *:not(input,textarea) { cursor: pointer }
 @media (max-width:800px) {
+  .intro-nav { display:none }
   .menu-silk { opacity: .28; inset-inline-start: 12% }
   .menu-panel nav { font-size: clamp(30px,min(9.6vw,7svh),54px); gap: .18em }
 }

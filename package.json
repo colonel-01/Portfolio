@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "contributions": "node scripts/contributions.mjs --force",
+    "prebuild": "node scripts/contributions.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview"
   },

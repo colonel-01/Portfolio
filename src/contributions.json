@@ -1,0 +1,342 @@
+{
+  "leetcode": {
+    "handle": "__Farooq__",
+    "solved": 416,
+    "difficulty": [
+      132,
+      236,
+      48
+    ],
+    "accepted": 597,
+    "submissions": 962,
+    "ranking": 315926,
+    "topics": [
+      {
+        "name": "Array",
+        "count": 247
+      },
+      {
+        "name": "Dynamic Programming",
+        "count": 81
+      },
+      {
+        "name": "Hash Table",
+        "count": 74
+      },
+      {
+        "name": "String",
+        "count": 70
+      },
+      {
+        "name": "Math",
+        "count": 66
+      },
+      {
+        "name": "Sorting",
+        "count": 60
+      },
+      {
+        "name": "Binary Search",
+        "count": 50
+      },
+      {
+        "name": "Two Pointers",
+        "count": 50
+      },
+      {
+        "name": "Depth-First Search",
+        "count": 44
+      },
+      {
+        "name": "Breadth-First Search",
+        "count": 42
+      },
+      {
+        "name": "Greedy",
+        "count": 41
+      },
+      {
+        "name": "Matrix",
+        "count": 33
+      },
+      {
+        "name": "Stack",
+        "count": 33
+      },
+      {
+        "name": "Tree",
+        "count": 31
+      },
+      {
+        "name": "Binary Tree",
+        "count": 30
+      },
+      {
+        "name": "Linked List",
+        "count": 25
+      },
+      {
+        "name": "Simulation",
+        "count": 24
+      },
+      {
+        "name": "Sliding Window",
+        "count": 21
+      },
+      {
+        "name": "Union-Find",
+        "count": 18
+      },
+      {
+        "name": "Bit Manipulation",
+        "count": 16
+      },
+      {
+        "name": "Graph Theory",
+        "count": 15
+      },
+      {
+        "name": "Divide and Conquer",
+        "count": 13
+      },
+      {
+        "name": "Monotonic Stack",
+        "count": 13
+      },
+      {
+        "name": "Backtracking",
+        "count": 10
+      },
+      {
+        "name": "Recursion",
+        "count": 10
+      },
+      {
+        "name": "Enumeration",
+        "count": 8
+      },
+      {
+        "name": "Design",
+        "count": 6
+      },
+      {
+        "name": "Segment Tree",
+        "count": 5
+      },
+      {
+        "name": "Game Theory",
+        "count": 4
+      },
+      {
+        "name": "Quickselect",
+        "count": 4
+      },
+      {
+        "name": "Binary Indexed Tree",
+        "count": 4
+      },
+      {
+        "name": "Topological Sort",
+        "count": 4
+      },
+      {
+        "name": "Queue",
+        "count": 3
+      },
+      {
+        "name": "Data Stream",
+        "count": 2
+      },
+      {
+        "name": "Trie",
+        "count": 2
+      },
+      {
+        "name": "Monotonic Queue",
+        "count": 2
+      },
+      {
+        "name": "Shortest Path",
+        "count": 2
+      },
+      {
+        "name": "Ordered Set",
+        "count": 2
+      },
+      {
+        "name": "Sweep Line",
+        "count": 1
+      },
+      {
+        "name": "Brainteaser",
+        "count": 1
+      }
+    ],
+    "rating": 1571,
+    "globalRanking": 257726,
+    "history": [
+      {
+        "date": "2026-01-17",
+        "name": "Biweekly Contest 174",
+        "rating": 1467
+      },
+      {
+        "date": "2026-01-18",
+        "name": "Weekly Contest 485",
+        "rating": 1442
+      },
+      {
+        "date": "2026-01-31",
+        "name": "Biweekly Contest 175",
+        "rating": 1425
+      },
+      {
+        "date": "2026-03-14",
+        "name": "Biweekly Contest 178",
+        "rating": 1437
+      },
+      {
+        "date": "2026-04-25",
+        "name": "Biweekly Contest 181",
+        "rating": 1457
+      },
+      {
+        "date": "2026-05-09",
+        "name": "Biweekly Contest 182",
+        "rating": 1416
+      },
+      {
+        "date": "2026-09-20",
+        "name": "Weekly Contest 520",
+        "rating": 1450
+      },
+      {
+        "date": "2026-09-26",
+        "name": "Biweekly Contest 192",
+        "rating": 1482
+      },
+      {
+        "date": "2026-11-21",
+        "name": "Biweekly Contest 196",
+        "rating": 1506
+      },
+      {
+        "date": "2026-12-05",
+        "name": "Biweekly Contest 197",
+        "rating": 1571
+      }
+    ],
+    "fetched": "2026-12-24"
+  },
+  "codeforces": {
+    "handle": "colonel_",
+    "rating": 1082,
+    "rank": "newbie",
+    "maxRating": 1082,
+    "maxRank": "newbie",
+    "history": [
+      {
+        "date": "2026-09-21",
+        "name": "Codeforces Round 1122 (Div. 3)",
+        "rating": 387
+      },
+      {
+        "date": "2026-11-22",
+        "name": "Codeforces Round 1137 (Div. 2)",
+        "rating": 691
+      },
+      {
+        "date": "2026-11-27",
+        "name": "Codeforces Round 1138 (Div. 3)",
+        "rating": 888
+      },
+      {
+        "date": "2026-12-11",
+        "name": "Codeforces Round 1140 (Div. 3)",
+        "rating": 996
+      },
+      {
+        "date": "2026-12-14",
+        "name": "Educational Codeforces Round 197 (Rated for Div. 2)",
+        "rating": 1082
+      }
+    ],
+    "solved": 34,
+    "submissions": 88,
+    "difficulty": {
+      "800": 15,
+      "900": 6,
+      "1600": 1,
+      "Unrated": 12
+    },
+    "topics": [
+      {
+        "name": "math",
+        "count": 15
+      },
+      {
+        "name": "greedy",
+        "count": 12
+      },
+      {
+        "name": "implementation",
+        "count": 11
+      },
+      {
+        "name": "constructive algorithms",
+        "count": 6
+      },
+      {
+        "name": "brute force",
+        "count": 5
+      },
+      {
+        "name": "strings",
+        "count": 4
+      },
+      {
+        "name": "sortings",
+        "count": 4
+      },
+      {
+        "name": "games",
+        "count": 3
+      },
+      {
+        "name": "number theory",
+        "count": 2
+      },
+      {
+        "name": "dp",
+        "count": 2
+      },
+      {
+        "name": "data structures",
+        "count": 2
+      },
+      {
+        "name": "bitmasks",
+        "count": 1
+      }
+    ],
+    "activity": {
+      "2026-12-15": 1,
+      "2026-12-14": 4,
+      "2026-12-11": 4,
+      "2026-11-27": 5,
+      "2026-11-26": 5,
+      "2026-11-23": 6,
+      "2026-11-22": 6,
+      "2026-11-21": 2,
+      "2026-10-27": 9,
+      "2026-10-26": 14,
+      "2026-10-25": 9,
+      "2026-09-29": 3,
+      "2026-09-23": 8,
+      "2026-09-21": 9,
+      "2026-04-27": 2,
+      "2025-04-26": 1
+    },
+    "fetched": "2026-12-24"
+  }
+}

@@ -1,14 +1,19 @@
 import { useLayoutEffect, useRef } from 'react'
 import { gsap } from '../effects/scroll'
 
-export function useOpening() {
+export function useOpening(setInView: (visible: boolean) => void) {
   const opening = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
     const root = opening.current!
     const select = gsap.utils.selector(root)
+    const hero = select('.hero')[0]
+    // Natural flow uses intersection; the sticky zoom owns its own fade threshold.
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (!root.classList.contains('zoom')) setInView(entry.intersectionRatio >= .45)
+    }, {threshold: .45})
+    visibility.observe(hero)
     const media = gsap.matchMedia()
     media.add('(prefers-reduced-motion: no-preference)', () => {
-      const hero = select('.hero')[0]
       const phone = matchMedia('(max-width: 800px), (max-height: 679px)')
       const economy = document.documentElement.classList.contains('economy')
       // Use natural flow on phones and short screens.
@@ -18,7 +23,7 @@ export function useOpening() {
       }, context => {
         const compact = context.conditions?.compact
         if (compact || economy) {
-          gsap.to(select('.portrait'), { scale: 1.065, ease: 'none',
+          gsap.to(select('.film'), { scale: 1.065, ease: 'none',
             scrollTrigger: { trigger: hero, start: 'bottom 95%', end: 'bottom top', scrub: true } })
           gsap.from(select('.sculpture'), { scale: .82, ease: 'none',
             scrollTrigger: { trigger: select('.philosophy')[0], start: 'top bottom', end: 'center center', scrub: true } })
@@ -51,11 +56,13 @@ export function useOpening() {
         const cleanup = () => {
           root.classList.remove(mode, 'covered', 'past-hero')
           hero.inert = false
+          setInView(hero.getBoundingClientRect().bottom >= hero.offsetHeight * .45)
         }
         if (compact) return cleanup
         // Sticky scenes intersect the viewport even when completely covered.
         // Only change visibility at the fade boundaries, not every frame.
         root.classList.add('covered')
+        setInView(window.scrollY < marker.offsetTop * .48)
         const tl = gsap.timeline({
           defaults: { ease: 'none' },
           scrollTrigger: { trigger: root, start: 'top top', end: () => '+=' + select('#philosophy')[0].offsetTop,
@@ -63,13 +70,15 @@ export function useOpening() {
               root.classList.toggle('covered', self.progress < .31)
               root.classList.toggle('past-hero', self.progress >= .94)
               const inactive = self.progress >= .48
-              if (hero.inert !== inactive) hero.inert = inactive
+              if (hero.inert !== inactive) {
+                hero.inert = inactive
+                setInView(!inactive)
+              }
             } },
         })
-        tl.to(select('.atmosphere'), { scale: 1.2, duration: .95 }, 0)
-          .to(select('.portrait'), { scale: 1.16, transformOrigin: '50% 55%', duration: .95 }, 0)
-          .to(select('.socials,.scroll,.sketch-hint'), { autoAlpha: 0, duration: .24 }, 0)
-          .to(select('.copy'), { filter: 'blur(4px)', yPercent: -9, autoAlpha: 0, duration: .4 }, .06)
+        tl.to(select('.film'), { scale: 1.12, transformOrigin: '50% 58%', duration: .95 }, 0)
+          .to(select('.hero-controls'), { autoAlpha: 0, duration: .24 }, 0)
+          .to(select('.film'), { opacity: .32, duration: .52 }, .08)
           .to(hero, { autoAlpha: 0, duration: .55 }, .37)
           .from(select('.sculpture'), { scale: .58, rotation: -24, duration: .68 }, .32)
           .from(select('.reach-left'), { xPercent: -15, duration: .62 }, .38)
@@ -79,7 +88,10 @@ export function useOpening() {
       })
       return () => scene.revert()
     })
-    return () => media.revert()
-  }, [])
+    return () => {
+      visibility.disconnect()
+      media.revert()
+    }
+  }, [setInView])
   return opening
 }

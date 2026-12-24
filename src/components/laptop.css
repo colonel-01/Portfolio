@@ -1,30 +1,158 @@
+.machine-track {
+  height: 290svh;
+  position: relative;
+}
+.machine-theatre {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  perspective: 1600px;
+  background: radial-gradient(
+    ellipse 50% 42% at 50% 58%,
+    color-mix(in srgb, var(--accent) 12%, transparent),
+    transparent
+  );
+}
+.machine-caption {
+  position: absolute;
+  text-align: center;
+  color: var(--text);
+}
+.machine-caption {
+  top: 15%;
+  font-size: 18px;
+}
+.machine-caption span {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
 .laptop-stage {
   position: relative;
-  width: min(100%, 142svh);
-  perspective: 1300px;
-  margin: clamp(24px,4svh,60px) auto 0;
-  isolation: isolate;
+  width: min(94%, 146svh, 1600px);
+  aspect-ratio: 1200/610;
+  transform-origin: 50% 28.69%;
+  container-type: inline-size;
 }
-.laptop-stage::before {
-  content: "";
+.machine,
+.connections,
+.hinge,
+.panel-face,
+.panel-back,
+.radiance {
   position: absolute;
   inset: 0;
-  z-index: -1;
-  background: radial-gradient(ellipse 39% 7% at 50% 93%,#030318cf,transparent),
-    radial-gradient(ellipse 41% 17% at 50% 85%,#4bd9ff44,transparent),
-    radial-gradient(ellipse 43% 43% at 50% 43%,#8855ff55,transparent);
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  user-select: none;
 }
-.machine { width: 100%; overflow: visible; transform-origin: 50% 72%; user-select: none }
-.wire { stroke-dasharray: 1; stroke-dashoffset: 0 }
-.lit-key { filter: drop-shadow(0 0 5px currentColor) }
-[data-theme=glacier] .lit-key { color: #78f0ff }
-[data-theme=glacier] .lit-key[data-letter=P] { color: #ffbe70 }
-[data-theme=glacier] .lit-key:is([data-letter=S],[data-letter=M]) { color: #c5a9ff }
-[data-theme=glacier] .lit-key[data-letter=C] { color: #32dccb }
-[data-theme=glacier] .wire { filter: drop-shadow(0 0 1px #ffffffc9) }
-@media (max-width: 800px) {
-  .laptop-stage { overflow: clip; width: 100%; max-width: 520px }
-  .machine { width: 142%; margin-left: -21% }
-  .wire,.tag { display: none }
-  .lit-key { filter: none }
+.hinge {
+  transform-style: preserve-3d;
+  transform-origin: 50% 54.59%;
+}
+.panel-face,
+.panel-back {
+  backface-visibility: hidden;
+}
+.panel-back {
+  transform: rotateY(180deg);
+}
+.laptop-stage {
+  perspective: min(74cqw, 115svh, 1264px);
+  perspective-origin: 50% 54.59%;
+}
+.machine-theatre {
+  container-type: inline-size;
+}
+.connections {
+  transform: translateZ(1px);
+}
+.machine-theatre::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 35% 4% at 50% 73%, #02061466, transparent);
+}
+.radiance {
+  background:
+    radial-gradient(ellipse 48% 15% at 50% 86%, #45baff52, transparent),
+    radial-gradient(ellipse 44% 52% at 50% 42%, #1666bb77, transparent);
+}
+.wire {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.lit-key {
+  filter: drop-shadow(0 0 5px currentColor);
+}
+[data-theme='glacier'] .lit-key {
+  color: #78f0ff;
+}
+[data-theme='glacier'] .lit-key[data-letter='P'] {
+  color: #ffbe70;
+}
+[data-theme='glacier'] .lit-key:is([data-letter='S'], [data-letter='M']) {
+  color: #c5a9ff;
+}
+[data-theme='glacier'] .lit-key[data-letter='C'] {
+  color: #32dccb;
+}
+[data-theme='glacier'] .wire {
+  filter: drop-shadow(0 0 1px #ffffffc9);
+}
+
+.connections .narrow {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 321px) {
+  .machine-track {
+    margin-bottom: -100svh;
+  }
+  #toolkit {
+    min-height: 100svh;
+    position: relative;
+    transform-origin: 50% 50svh;
+  }
+}
+@media (max-width: 800px) and (orientation: portrait) {
+  .connections .wide {
+    display: none;
+  }
+  .connections .narrow {
+    display: inline;
+  }
+  .machine-theatre::before {
+    background: radial-gradient(ellipse 36% 2% at 50% calc(50% + 13vw), #02061444, transparent);
+  }
+  .machine-track {
+    height: 220svh;
+  }
+  .machine-caption {
+    top: 25%;
+  }
+  .laptop-stage {
+    width: 94%;
+  }
+  .lit-key {
+    filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce), (max-height: 320px) {
+  .machine-track {
+    height: auto;
+  }
+  .machine-theatre {
+    position: relative;
+    height: auto;
+    padding: clamp(96px, 16vw, 144px) 0;
+  }
+  .machine-caption {
+    display: none;
+  }
 }

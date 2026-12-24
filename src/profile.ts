@@ -1,9 +1,10 @@
 ﻿export const profile = {
   name: 'Shashwat Ranjan',
-  role: 'Software Developer · AI & Machine Learning',
+  role: 'Software Developer | AI & ML Enthusiast',
   email: 'shashwatranjan345@gmail.com',
   linkedIn: 'https://www.linkedin.com/in/shashwat-ranjan2428/',
   github: 'https://github.com/colonel-01',
+  codeforces: 'https://codeforces.com/profile/colonel_',
   leetcode: 'https://leetcode.com/u/__Farooq__/',
   resume: '/Shashwat-Ranjan-Resume.pdf',
 }
@@ -37,7 +38,6 @@ export const journey = [
   {
     type: 'Education', date: 'Expected May 2028',
     title: 'B.E. in Machine Learning', place: 'BMS College of Engineering · Bengaluru, Karnataka',
-    detail: 'CGPA: 8.6. Ranked in the top 1% by CGPA across my first two semesters.',
   },
   {
     type: 'Leadership', date: '2024 – Present',
@@ -65,9 +65,7 @@ export const skills = [
 
 export const achievements = [
   ['500+', 'DSA problems solved', 'Across coding platforms'],
-  ['1600+', 'LeetCode rating', 'View my profile', profile.leetcode],
-  ['1100+', 'Codeforces rating', 'Competitive programming'],
-  ['Top 1%', 'Academic standing', 'By CGPA in my first two semesters'],
+  ['Top 1%', 'Academic standing', 'In my first two semesters'],
   ['Top 3', 'Coding contest', 'IEEE Computer Society Club'],
   ['Top 10', 'Hackathon', 'Among 100+ teams at PES IEEE Computer Society'],
 ] as const
