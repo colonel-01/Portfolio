@@ -1,0 +1,116 @@
+#home { position: relative }
+:is(.zoom,.compact-cross) {
+  --travel: 82svh;
+  --cross: 68svh;
+  margin-bottom: -100svh;
+  z-index: 1;
+  pointer-events: none;
+}
+:is(.zoom,.compact-cross) :is(.hero,.philosophy) { pointer-events: auto }
+:is(.zoom,.compact-cross) .philosophy { z-index: 1; position: sticky; top: 0 }
+.compact-cross .opening-frame::after { content: ""; display: block; height: 42svh }
+.zoom .hero { z-index: 2 }
+:is(.zoom,.compact-cross) + .story-track .about { min-height: 100svh; display: grid; align-items: center }
+:is(.zoom,.compact-cross) + .story-track .story { width: 100% }
+:is(.zoom,.compact-cross) + .story-track .reveal { opacity: 1 !important; transform: none !important }
+.zoom .opening-frame { display: flex; flex-direction: column }
+.zoom .opening-frame::after { content: ""; height: calc(var(--travel) + var(--cross)) }
+.zoom .hero { position: sticky; top: 0; min-height: 100svh }
+.zoom .philosophy { margin-top: -100svh; height: 100svh }
+/* Keep the masked gradients composited only during the opening zooms. */
+.zoom:not(.past-hero) .hero[data-active=true] .atmosphere,
+:is(.zoom,.compact-cross) .philosophy[data-active=true] .encounter {
+  will-change: transform;
+}
+.hero { z-index: 1; background: linear-gradient(var(--base) 62%,var(--sky)) }
+.atmosphere { mask-image: linear-gradient(black 78%,transparent) }
+.philosophy { box-shadow: 0 -2px var(--sky) }
+.aurora { position: absolute; width: 120%; height: 100%; left: -10%; top: 0; pointer-events: none }
+.aurora::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(101deg, var(--bloom), var(--veil) 32%, #f4f5ff 49%, var(--bloom) 62%, var(--veil) 91%, var(--bloom));
+  mask: url("../ribbon.webp") center / 100% 100% no-repeat;
+  mask-mode: luminance;
+}
+@media (max-width: 600px) {
+  .aurora::before { mask-image: url("../ribbon-small.webp") }
+}
+.atmosphere .aurora { transform: rotate(-12deg); opacity: .68; mask-image: linear-gradient(90deg,transparent 23%,black 52%) }
+.encounter .aurora { opacity: calc(.77 * var(--illumination)); transform: scaleY(-1); height: 150%; top: -25% }
+.economy .aurora { display: none }
+.hero .copy > * { animation: arrive .65s ease-out }
+@keyframes arrive { from { opacity: 0; transform: translateY(12px) } }
+.zoom #philosophy { position: absolute; top: var(--travel); height: 1px; width: 1px }
+.philosophy {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 10svh 0 4svh;
+  min-height: 100svh;
+  text-align: center;
+  --bloom: #f05bcb;
+  --veil: #8855ff;
+  --ice: var(--rose);
+  background: linear-gradient(var(--sky) 66%,color-mix(in srgb,var(--sky),var(--fjord) 62%));
+}
+.philosophy::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: var(--illumination);
+  background:
+    radial-gradient(ellipse 39% 37% at 61% 58%,#f05bcb66,#a1157538 48%,transparent),
+    radial-gradient(ellipse 49% 45% at 30% 53%,#773dff80,transparent),
+    radial-gradient(ellipse 42% 17% at 55% 61%,#e3a4ff45,transparent);
+}
+.statement { position: relative; z-index: 1 }
+.statement h2 { display: flex; align-items: center; justify-content: center; gap: 18px }
+.statement h2::before,.statement h2::after { content: ""; width: 42px; height: 1px; background: currentColor; opacity: .55 }
+.statement p { font: 400 min(6.2vw,9svh,130px)/1.01 var(--editorial); letter-spacing: -.055em }
+.statement em { color: var(--violet) }
+@supports (background-clip:text) {
+  .statement em { background: linear-gradient(110deg,var(--violet),var(--text) 45%,var(--rose)); background-clip: text; color: transparent; padding-right: .09em }
+}
+.encounter { position: relative; width: 100%; height: 35svh; display: grid; place-items: center; pointer-events: none }
+.reach { width: 44%; position: absolute; margin-top: -17.6%; overflow: hidden }
+.reach img { width: 200%; max-width: none; filter: hue-rotate(27deg) saturate(1.5) brightness(1.35) }
+.reach-right img { filter: hue-rotate(59deg) saturate(1.8) brightness(1.36) }
+.reach-left { left: 0; top: 54% }
+.reach-right { right: 0; top: 46% }
+@media (min-aspect-ratio: 17/10) and (min-height: 680px) {
+  .reach { width: 41%; margin-top: -16.4% }
+  .afterthought { font-size: min(1.45vw,2.3svh) }
+}
+.reach-right img { margin-left: -100% }
+.sculpture { position: absolute; width: min(26vw,38svh); aspect-ratio: 1 }
+.glass { width: 100%; animation: turn 32s ease-in-out infinite alternate }
+@keyframes turn { from { transform: rotate(-18deg) } to { transform: rotate(46deg) } }
+.zoom.covered .philosophy { visibility: hidden }
+.zoom.past-hero :is(.mist,.scroll svg), .zoom.covered .glass,
+.philosophy[data-active=false] .glass { animation-play-state: paused }
+.afterthought { position: relative; max-width: min(30em,68vw); font-size: clamp(17px,1.45vw,26px); line-height: 1.5; text-wrap: balance; color: var(--muted) }
+.afterthought strong { font-weight: 550; color: var(--text) }
+[data-theme=glacier] .glass { filter: saturate(1.3) contrast(1.25) brightness(.83) }
+@media (max-width: 800px), (max-height: 679px) {
+  .philosophy { padding: 100px 0 56px; gap: 30px }
+  .statement p { font-size: 8.3vw }
+  .afterthought { max-width: min(84vw,30em) }
+  .encounter { height: min(72vw,40svh); min-height: 180px }
+  .reach { width: 61%; margin-top: -24.4% }
+  .reach-left { left: -20%; top: 70% }
+  .reach-right { right: -20%; top: 30% }
+  .sculpture { width: min(44vw,34svh) }
+  .glass { animation: none }
+  .atmosphere .aurora { top: 41%; height: 50%; mask-image: none }
+  .encounter .aurora { height: 92%; top: 4% }
+}
+@media print { #home { display: none } }
+@media (forced-colors: active) {
+  .statement em { color: CanvasText }
+}

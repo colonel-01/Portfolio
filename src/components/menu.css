@@ -1,0 +1,56 @@
+.menu-shell .progress { position: fixed; z-index: 9; pointer-events: none }
+.toggle-menu {
+  position: fixed;
+  top: max(20px,env(safe-area-inset-top));
+  right: clamp(18px,3.3vw,66px);
+  z-index: 10;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-content: center;
+  gap: 5px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--text);
+  background: color-mix(in srgb,var(--base) 80%,transparent);
+  backdrop-filter: blur(13px);
+}
+.toggle-menu:hover { color: var(--ice); border-color: currentColor }
+.toggle-menu span { width: 21px; height: 1.5px; background: currentColor; transition: transform .3s,opacity .2s }
+.menu-panel[open] .toggle-menu span:first-child { transform: translateY(6.5px) rotate(45deg) }
+.menu-panel[open] .toggle-menu span:nth-child(2) { opacity: 0 }
+.menu-panel[open] .toggle-menu span:last-child { transform: translateY(-6.5px) rotate(-45deg) }
+@starting-style {
+  .menu-panel[open] .toggle-menu span:is(:first-child,:last-child) { transform: none }
+  .menu-panel[open] .toggle-menu span:nth-child(2) { opacity: 1 }
+}
+html:has(.menu-panel[open]) { overflow: hidden }
+.menu-panel {
+  position: fixed; inset: 0; margin: 0; border: none;
+  width: 100%; height: 100dvh; max-width: none; max-height: none;
+  padding: 74px var(--gutter) max(24px,env(safe-area-inset-bottom));
+  color: var(--text);
+  background: radial-gradient(ellipse at 92% 45%,#8855ff4a,transparent 50%),
+    radial-gradient(ellipse at 66% 88%,#32dccb21,transparent 45%),var(--base);
+  overflow-x: hidden; overscroll-behavior: contain;
+}
+.menu-panel[open] { display: flex; flex-direction: column; justify-content: safe center; gap: clamp(18px,4svh,60px) }
+.menu-panel::backdrop { background: var(--base) }
+.menu-silk { position: absolute; inset: 10% 0 0 28%; pointer-events: none; overflow: clip; opacity: .72; mask-image: linear-gradient(90deg,transparent,black 65%) }
+.menu-silk .aurora { transform: rotate(-16deg) }
+.menu-panel nav { position: relative; display: grid; justify-items: start; gap: .08em; font: 410 clamp(32px,min(7vw,8svh),108px)/1.06 var(--editorial); letter-spacing: -.05em }
+.menu-panel a { display: flex; gap: .5em; align-items: center; min-height: 44px; animation: arrive .46s ease-out backwards }
+.menu-panel small { font: 550 clamp(11px,1vw,17px)/1 var(--display); color: var(--muted); letter-spacing: .1em }
+.menu-panel a[aria-current] { color: var(--ice); font-style: italic }
+.menu-panel a:is(:hover,:focus-visible) { color: var(--violet); transform: translateX(6px) }
+.menu-panel .utilities { position: relative; padding-top: 12px; border-top: 1px solid var(--line) }
+.custom-pointer main .menu-panel, .custom-pointer main .menu-panel *:not(input,textarea) { cursor: auto }
+.custom-pointer main .menu-panel :is(a,button):not(input,textarea), .custom-pointer main .menu-panel :is(a,button) *:not(input,textarea) { cursor: pointer }
+@media (max-width:800px) {
+  .menu-silk { opacity: .28; inset-inline-start: 12% }
+  .menu-panel nav { font-size: clamp(30px,min(9.6vw,7svh),54px); gap: .18em }
+}
+@media (max-height:550px) and (min-width:640px) {
+  .menu-panel nav { grid-template-columns: 1fr 1fr }
+}
+@media print { .menu-shell { display:none } }

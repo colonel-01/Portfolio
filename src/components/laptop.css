@@ -1,0 +1,30 @@
+.laptop-stage {
+  position: relative;
+  width: min(100%, 142svh);
+  perspective: 1300px;
+  margin: clamp(24px,4svh,60px) auto 0;
+  isolation: isolate;
+}
+.laptop-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 39% 7% at 50% 93%,#030318cf,transparent),
+    radial-gradient(ellipse 41% 17% at 50% 85%,#4bd9ff44,transparent),
+    radial-gradient(ellipse 43% 43% at 50% 43%,#8855ff55,transparent);
+}
+.machine { width: 100%; overflow: visible; transform-origin: 50% 72%; user-select: none }
+.wire { stroke-dasharray: 1; stroke-dashoffset: 0 }
+.lit-key { filter: drop-shadow(0 0 5px currentColor) }
+[data-theme=glacier] .lit-key { color: #78f0ff }
+[data-theme=glacier] .lit-key[data-letter=P] { color: #ffbe70 }
+[data-theme=glacier] .lit-key:is([data-letter=S],[data-letter=M]) { color: #c5a9ff }
+[data-theme=glacier] .lit-key[data-letter=C] { color: #32dccb }
+[data-theme=glacier] .wire { filter: drop-shadow(0 0 1px #ffffffc9) }
+@media (max-width: 800px) {
+  .laptop-stage { overflow: clip; width: 100%; max-width: 520px }
+  .machine { width: 142%; margin-left: -21% }
+  .wire,.tag { display: none }
+  .lit-key { filter: none }
+}

@@ -1,0 +1,267 @@
+@import "tailwindcss";
+
+:root { font-family: "DM Sans Variable", Arial, sans-serif; scroll-behavior: smooth }
+main {
+  --display: "DM Sans Variable", Arial, sans-serif;
+  --editorial: "Source Serif 4 Variable", Georgia, serif;
+  --base: #080d25;
+  --secondary: #17102f;
+  --surface: #232052;
+  --violet: #c5a9ff;
+  --amber: #ffbe70;
+  --coral: #ff896d;
+  --rose: #ff92de;
+  --teal: #32dccb;
+  --line: #c4d6ff36;
+  --accent: #b7e9ff;
+  --ice: #48e7ff;
+  --text: #f4f5ff;
+  --muted: #d0d6ec;
+  --fog: 55 198 255;
+  --bloom: #8855ff;
+  --veil: #48e7ff;
+  --sky: #17102f;
+  --fjord: #0a3847;
+  --cobalt: #101543;
+  --plum: #34142e;
+  --lagoon: #053137;
+  --amethyst: #29134b;
+  --ocean: #062a53;
+  --illumination: 1;
+  --gutter: clamp(32px, 5.5vw, 132px);
+  color-scheme: dark;
+  background: var(--base);
+  color: var(--text);
+  transition: background-color .35s, color .35s;
+}
+main[data-theme="glacier"] {
+  --base: #f4f8fc;
+  --secondary: #dfeaf4;
+  --raised: #fff;
+  --violet: #6046aa;
+  --amber: #914914;
+  --line: #15365126;
+  --surface: #f9fcff;
+  --accent: #286890;
+  --ice: #006c6b;
+  --text: #101d30;
+  --muted: #304561;
+  --sky: #f6eafd;
+  --fjord: #d4fafa;
+  --cobalt: #e6ecff;
+  --plum: #ffe6e6;
+  --lagoon: #d0f7ef;
+  --amethyst: #f2e7ff;
+  --ocean: #d4f0ff;
+  --coral: #a73024;
+  --teal: #005d58;
+  --rose: #962369;
+  --illumination: .42;
+  --fog: 99 155 190;
+  color-scheme: light;
+}
+button, a { cursor: pointer }
+a, button, .icon svg, .actions svg { transition: color .2s, background-color .2s, transform .2s, border-color .2s }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px }
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  height: 100svh;
+  min-height: max(605px, 43vw);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--gutter);
+}
+.atmosphere {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -2;
+  clip-path: inset(0);
+  opacity: var(--illumination);
+  background:
+    radial-gradient(ellipse 29% 48% at 54% 53%, #48e7ff91, #1062ef3d 58%, transparent),
+    radial-gradient(ellipse 36% 59% at 79% 45%, #8855ffb0, #5621ce70 48%, transparent),
+    radial-gradient(ellipse 47% 22% at 30% 85%, #3b41e64a, transparent);
+}
+/* Soft fields move on composited layers; gradients are not repainted per frame. */
+.mist {
+  position: absolute;
+  inset: 2% -5% -10% 15%;
+  background:
+    radial-gradient(ellipse 36% 16% at 43% 55%, rgb(var(--fog) / .15), transparent 100%),
+    radial-gradient(ellipse 35% 22% at 71% 64%, rgb(var(--fog) / .13), transparent 100%),
+    radial-gradient(ellipse 26% 19% at 24% 78%, rgb(var(--fog) / .08), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent, black 14% 83%, transparent);
+  animation: drift 31s ease-in-out infinite alternate;
+}
+.distant { inset: -13% 1% 0 3%; opacity: .67; animation: drift 43s -19s ease-in-out infinite alternate-reverse }
+@keyframes drift {
+  from { transform: translate(-9%, 3%) rotate(-8deg) }
+  52% { transform: translate(4%, -4%) rotate(4deg) scale(1.08) }
+  to { transform: translate(10%, 1%) rotate(-3deg) }
+}
+.pool {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: clamp(340px, 46vw, 760px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+  background:
+    radial-gradient(ellipse 41% 42% at 50% 50%,var(--hot,#8855ff),transparent),
+    radial-gradient(ellipse 33% 34% at 60% 52%,var(--cold,#48e7ff),transparent),
+    radial-gradient(ellipse 32% 24% at 40% 43%,#32dccb70,transparent);
+  transition: opacity .85s ease;
+}
+.pool.lit { opacity: .14; transition-duration: .25s }
+[data-theme=glacier] .pool.lit { opacity: .085 }
+.economy :is(.pool,.distant) { display: none }
+.economy :is(.mist,.glass) { animation: none }
+@media (max-width: 600px), (pointer: coarse) {
+  .mist { animation: none; transform: translate(3%, -3%) }
+  .distant { transform: translate(-5%, 3%) }
+}
+.hero[data-active="false"] :is(.mist,.scroll svg) { animation-play-state: paused }
+.socials, .scroll { position: absolute; z-index: 3 }
+.progress { position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg,var(--violet),var(--ice),var(--teal)); transform-origin: left }
+h1, h2, h3 { font-family: var(--display) }
+.icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 9px }
+.icon svg { stroke-width: 1.35; width: 55%; height: 55% }
+.copy { position: relative; margin-top: 3vh; width: max-content; max-width: 100% }
+.role { color: var(--ice); font-size: clamp(15px, 1.28vw, 24px); font-weight: 450 }
+h1 {
+  font-size: clamp(42px, 4.05vw, 94px);
+  line-height: 1.12;
+  letter-spacing: -.033em;
+  word-spacing: .04em;
+  font-weight: 640;
+  margin-block: .43em;
+}
+h1 span { color: var(--accent) }
+@media (forced-colors: none) {
+  h1 span, .chapter.skills h2, .achievements .stat strong {
+    background: linear-gradient(108deg,var(--ice),var(--accent) 48%,var(--violet));
+    background-clip: text;
+    color: transparent;
+  }
+}
+[data-theme=midnight] .primary {
+  background: linear-gradient(116deg,#d0fbff,#48e7ff 62%,#8cbaff);
+  box-shadow: inset 0 1px #fff9,0 4px 32px #48e7ff36;
+}
+[data-theme=midnight] .primary:hover { box-shadow: 0 3px 34px #48e7ff60 }
+.description { max-width: min(37vw, 26em); text-wrap: balance; color: var(--muted); font-size: clamp(17px, 1.37vw, 28px); line-height: 1.42; letter-spacing: -.012em }
+.actions { gap: 2.4vw; margin-top: clamp(30px, 3.3vw, 68px); font-size: clamp(15px, 1.37vw, 26px); font-weight: 500 }
+.primary, .secondary, .socials > * { display: inline-flex; gap: .35em; align-items: center; white-space: nowrap }
+.primary { color: var(--base); background: var(--text); padding: .55em 1.12em; border-radius: 8px; min-height: 46px }
+[data-theme="glacier"] .primary { background: var(--ice) }
+.secondary { border-bottom: 1px solid; padding-block: .2em }
+.actions svg, .socials svg, form svg { width: 1.12em; height: 1.12em; stroke-width: 1.55 }
+.socials { left: var(--gutter); bottom: 5.5%; gap: 3.6vw; font-size: clamp(15px, 1.22vw, 24px) }
+.socials > * { min-height: 44px }
+
+.scroll { right: calc(var(--gutter) - 10px); bottom: 5.5%; padding: 8px }
+.scroll svg { width: 30px; height: 38px; stroke-width: 1.5; animation: breathe 3.4s ease-in-out infinite }
+@keyframes breathe { 50% { transform: translateY(6px) } }
+.portrait {
+  position: absolute;
+  left: 64%;
+  bottom: -1%;
+  transform: translateX(-50%);
+  width: min(59vw, max(540px, 92svh));
+  aspect-ratio: 1.05;
+}
+.portrait img, .portrait canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+.portrait img { pointer-events: none; user-select: none; transition: filter .4s }
+[data-theme="glacier"] .portrait img { filter: grayscale(.65) brightness(1.35) contrast(.74) }
+.portrait canvas { touch-action: pan-y pinch-zoom; clip-path: polygon(0 100%, 6% 81%, 34% 64%, 20% 25%, 24% 0, 70% 0, 75% 25%, 62% 56%, 100% 75%, 100% 100%) }
+.sketch-hint { position: absolute; top: 58%; left: 85%; font-size: clamp(13px, 1.25vw, 22px); white-space: nowrap; pointer-events: none; transition: opacity .26s }
+.sketch-hint svg { position: absolute; width: 7em; top: 65%; right: 106%; color: var(--text) }
+[data-theme="glacier"] .sketch-hint circle { color: white }
+@media (hover: hover) { .portrait canvas:hover + .sketch-hint { opacity: 0 } }
+.portrait canvas:active + .sketch-hint { opacity: 0 }
+.touch-label, .hand { display: none }
+@media (pointer: coarse) {
+  .mouse-label { display: none }
+  .touch-label { display: inline }
+}
+@media (hover: hover) and (pointer: fine) {
+  .secondary:hover, .socials :is(a,button):hover, .chapter a:hover { color: var(--accent) }
+  .icon:hover { background: var(--surface) }
+  .icon:hover svg { transform: scale(1.08) }
+  .primary:hover { transform: translateY(-2px); background: var(--ice) }
+  [data-theme="glacier"] .primary:hover { background: var(--text) }
+  .actions a:hover svg { transform: translate(2px,-2px) }
+  :is(a,button):active { transform: scale(.97) }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .custom-pointer main, .custom-pointer main *:not(input,textarea) { cursor: none }
+  .custom-pointer .hand {
+    display: block;
+    position: fixed;
+    pointer-events: none;
+    top: -2px;
+    left: -10px;
+    z-index: 20;
+    color: #f1f6fa;
+    filter: drop-shadow(0 1px 2px #0a111c77);
+  }
+  .hand svg { width: 24px; height: 24px; fill: #152335; stroke-width: 1.6; transform-origin: 40% 10%; transition: transform .16s, fill .16s }
+  .hand::after { content: ""; position: absolute; top: 0; left: 8px; width: 5px; height: 5px; border-radius: 50%; background: #b9e4f2; box-shadow: 0 0 8px 3px #83b7d894 }
+  .hand.over svg { transform: scale(1.1) rotate(-5deg); fill: #2e7193 }
+  .hand.pressed svg { transform: scale(.84); transition-duration: .07s }
+  .custom-pointer main:has(:is(input,textarea):hover) .hand { display: none }
+}
+@media (min-width: 801px) and (max-width: 1100px) {
+  .socials { font-size: 13.5px; gap: 1.4vw }
+}
+@media (min-width: 801px) and (max-aspect-ratio: 13/10) {
+  .hero { min-height: 680px }
+  .portrait { width: 65vw; left: 66% }
+  .scroll { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; background: color-mix(in srgb, var(--base) 85%, transparent) }
+  .sketch-hint { left: 78%; top: 53% }
+}
+@media (max-width: 800px) {
+  main { --gutter: 6vw }
+  .hero { height: auto; min-height: 100svh; padding-top: 106px; padding-bottom: 64px }
+  .copy { margin: 0 auto; width: min(100%, 500px) }
+  .role { font-size: clamp(13px, 3.6vw, 17px) }
+  h1 { font-size: clamp(36px, 10.4vw, 54px); margin-block: .42em }
+  .description { max-width: 23em; font-size: clamp(16px, 4vw, 19px) }
+  .actions { font-size: clamp(13px, 3.65vw, 17px); gap: 5vw; margin-top: 24px }
+  .actions .primary { padding-inline: .9em }
+  .portrait { position: relative; left: auto; bottom: auto; transform: none; width: min(105vw, 510px); margin: 24px 0 -60px; flex: none; aspect-ratio: 1; mask-image: linear-gradient(black 77%, transparent 100%) }
+  .hero { flex-direction: column }
+  .copy { order: -1 }
+  .sketch-hint { left: 71%; top: 49%; font-size: clamp(11px, 3vw, 14px) }
+  .sketch-hint svg { top: 100%; right: 55%; width: 4.8em }
+  .atmosphere { background: radial-gradient(ellipse 57% 30% at 30% 74%,#22dffc85,transparent),
+    radial-gradient(ellipse 72% 45% at 90% 62%,#8855ffc2,#5c2fee45 55%,transparent) }
+  .distant { display: none }
+  .socials, .scroll { bottom: 14px }
+  .socials { gap: 4vw; font-size: 13px }
+  .scroll svg { height: 30px }
+
+}
+@media (max-width: 365px) {
+  .socials { gap: 2.5vw }
+  .icon { width: 38px }
+  .actions { gap: 12px }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto }
+  *, *::after, *::before { animation: none !important; transition: none !important }
+  .pool { display: none }
+}
+@media print {
+  .hero, .hand, #contact { display: none !important }
+  main { --text: black; --muted: #263c53; --accent: #17364b; --base: white; --secondary: white; --surface: white; --ice: #17364b; color-scheme: light }
+  .reveal { opacity: 1 !important; transform: none !important }
+}
