@@ -1,4 +1,5 @@
 ﻿import { useLayoutEffect, useRef, useState } from 'react'
+import { Analytics } from '@vercel/analytics/react'
 import { usePageMotion } from './hooks/usePageMotion'
 import { Pointer } from 'lucide-react'
 import { Header } from './components/Header'
@@ -55,6 +56,7 @@ export function App() {
         </div>
       </div>
       {details}
+      <Analytics />
     </main>
   )
 }
